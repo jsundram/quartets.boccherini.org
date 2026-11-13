@@ -641,12 +641,12 @@
                     "Minuetto"
                 ],
                 "tracks": [
-                    "",
-                    "",
-                    ""
+                    "https://open.spotify.com/track/1HqABoKz8qYfIr73y5Sdql",
+                    "https://open.spotify.com/track/2L7Orj5ulfZkV5OW0dFhhO",
+                    "https://open.spotify.com/track/22PEkvN1SWGpi48bNVuXnE"
                 ],
                 "category": "opera grande",
-                "hasRecording": false
+                "hasRecording": true
             },
             {
                 "number": 4,
