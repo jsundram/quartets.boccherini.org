@@ -30,6 +30,9 @@ import subprocess
 import os
 from playwright.sync_api import sync_playwright
 
+# Port of the local server for THIS repo. Override with PORT=8001 when 8000 is taken by something else.
+PORT = int(os.environ.get('PORT', 8000))
+
 # Claude Code's macOS sandbox forbids the Mach service Chrome's helper processes need,
 # and the system temp folder Chrome streams PDFs through (it ignores $TMPDIR).
 SANDBOXED = os.environ.get('SANDBOX_RUNTIME') == '1' and sys.platform == 'darwin'
@@ -67,7 +70,7 @@ def linearize_pdf(temp_path, final_path):
 def generate_pdf():
     """Generate light and dark mode PDFs"""
     print("📄 Generating Boccherini Quartets PDFs...")
-    print("   Loading http://localhost:8000/index.html")
+    print(f"   Loading http://localhost:{PORT}/index.html")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(args=CHROMIUM_ARGS)
@@ -78,7 +81,9 @@ def generate_pdf():
         page.set_viewport_size({'width': 1400, 'height': 2000})
 
         # Navigate to the page
-        page.goto('http://localhost:8000/index.html', wait_until='networkidle')
+        page.goto(f'http://localhost:{PORT}/index.html', wait_until='networkidle')
+        if 'Boccherini' not in page.title():
+            sys.exit(f"ERROR: localhost:{PORT} is not serving this project (title: {page.title()!r}). Set PORT.")
 
         margin = {
             'top': '0in',

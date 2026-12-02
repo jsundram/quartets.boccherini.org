@@ -2078,7 +2078,9 @@
             // Create lookup maps keyed by Gerard number
             const petersMap = new Map(petersData.map(p => [p.Gerard, { number: p.number, label: p.label }]));
             const glabelMap = new Map(petersData.filter(p => p.glabel != null).map(p => [p.glabel, p.actual]));
-            const partsMap = new Map(partsData.map(p => [p.Gerard, p.edition]));
+            // A quartet owned in several editions: Peters wins (it drives LINK_STATES), whatever the file order
+            const partsMap = new Map();
+            partsData.forEach(p => { if (partsMap.get(p.Gerard) !== 'Peters') partsMap.set(p.Gerard, p.edition); });
 
             // Enrich opera data with peters nicknames and parts editions
             let quartets = [];

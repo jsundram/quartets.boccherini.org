@@ -38,6 +38,9 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+# Port of the local server for THIS repo. Override with PORT=8001 when 8000 is taken by something else.
+PORT = int(os.environ.get('PORT', 8000))
+
 # Viewport configurations for each format
 FORMATS = {
     'pdf': {'width': 850, 'height': 2000, 'print': True, 'full_page': False, 'browser': 'chromium'},  # letter width, tall enough for all content
@@ -61,14 +64,14 @@ CHROMIUM_ARGS = ['--single-process'] if SANDBOXED else []
 DEFAULT_THRESHOLD = 0.01
 
 
-def ensure_server_running(port=8000):
+def ensure_server_running(port=PORT):
     """Check if local dev server is running."""
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     result = sock.connect_ex(('localhost', port))
     sock.close()
     if result != 0:
         print(f"ERROR: Local server not running on port {port}")
-        print("Start the server with: python -m http.server 8000")
+        print(f"Start the server with: python -m http.server {port}")
         sys.exit(1)
 
 
@@ -106,9 +109,9 @@ def capture_all_formats(html_file, output_dir, formats=None, dark_mode=False):
 
     # Determine URL
     if html_file == 'index.html':
-        url = 'http://localhost:8000/'
+        url = f'http://localhost:{PORT}/'
     else:
-        url = f'http://localhost:8000/{html_file}'
+        url = f'http://localhost:{PORT}/{html_file}'
 
     results = {}
 
@@ -150,6 +153,8 @@ def capture_all_formats(html_file, output_dir, formats=None, dark_mode=False):
                 page = browser.new_page(device_scale_factor=device_scale_factor, has_touch=has_touch)
                 page.goto(url)
                 page.wait_for_load_state('networkidle')
+                if 'Boccherini' not in page.title():
+                    sys.exit(f"ERROR: localhost:{PORT} is not serving this project (title: {page.title()!r}). Set PORT.")
 
                 # Enable dark mode by adding CSS class
                 if dark_mode:
@@ -552,7 +557,7 @@ def cmd_test(args):
     print(f"Report: {report_path}")
 
     if args.open:
-        webbrowser.open(f'http://localhost:8000/diffs/{report_name}')
+        webbrowser.open(f'http://localhost:{PORT}/diffs/{report_name}')
 
     return 1 if failures > 0 else 0
 
@@ -648,7 +653,7 @@ def cmd_compare(args):
     print(f"\nReport: {report_path}")
 
     if args.open:
-        webbrowser.open('http://localhost:8000/diffs/report.html')
+        webbrowser.open(f'http://localhost:{PORT}/diffs/report.html')
 
     return 1 if failures > 0 else 0
 
