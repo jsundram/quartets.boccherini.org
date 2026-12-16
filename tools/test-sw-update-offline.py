@@ -57,7 +57,7 @@ BASE = f"http://127.0.0.1:{PORT}"
 # Files the app needs to boot. Copied to a scratch dir so the test can rewrite sw.js's V without
 # touching the working tree.
 APP_FILES = ["index.html", "app.js", "sw.js", "manifest.json",
-             "opera.json", "parts.json", "peters.json", "d3.v7.min.js"]
+             "opera.json", "parts.json", "peters.json", "difficulty.json", "d3.v7.min.js"]
 
 # A server that can 500 on demand. Everything except the SW script and the shell document fails,
 # which is what an install on a dead/flaky connection looks like.
@@ -244,7 +244,7 @@ def main():
             page.reload(wait_until="load")
             page.wait_for_selector(".quartet-card", timeout=20000)
             after_hits = hits()
-            data = ("/opera.json", "/parts.json", "/peters.json")
+            data = ("/opera.json", "/parts.json", "/peters.json", "/difficulty.json")
             refetched = {p: after_hits.get(p, 0) - before_hits.get(p, 0) for p in data}
             print(f"revalid:  warm reload -> precached JSON server hits {refetched}")
             if not before_hits:

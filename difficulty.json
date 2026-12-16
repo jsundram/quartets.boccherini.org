@@ -1,0 +1,576 @@
+{
+  "source": {
+    "title": "Boccherini Quartets – Cello Difficulty Evaluation",
+    "url": "https://docs.google.com/spreadsheets/d/1QsMy2oQVhYf2KTSVJVKT4CxvkMuD9i87AHJLUqsRMUA/edit",
+    "evaluator": {
+      "name": "Enrique Hernández de Tejada III",
+      "url": "https://www.instagram.com/ehdt_iii/"
+    }
+  },
+  "note": "Music is played AS WRITTEN (i.e. The higher clefs should NOT be read down an octave.) Likely Exception: Op. 48 No. 3 (G. 228)",
+  "scale": [
+    {
+      "level": 1,
+      "label": "Moderate",
+      "sheet_color": "green"
+    },
+    {
+      "level": 2,
+      "label": "Challenging",
+      "sheet_color": "yellow"
+    },
+    {
+      "level": 3,
+      "label": "Virtuosic",
+      "sheet_color": "red"
+    }
+  ],
+  "quartets": [
+    {
+      "Gerard": 159,
+      "level": 2,
+      "comments": "Lots of tenor clef throughout. Quick scalar passages and melodic lines.",
+      "minutes": 20
+    },
+    {
+      "Gerard": 160,
+      "level": 2,
+      "comments": "Soprano clef in the Largo. Some tenor clef throughout. Lots of melodic lines.",
+      "minutes": 14
+    },
+    {
+      "Gerard": 161,
+      "level": 1,
+      "comments": "Some melodic passages in tenor clef. Overall, the writing is more fair.",
+      "minutes": 16
+    },
+    {
+      "Gerard": 162,
+      "level": 1,
+      "comments": "Very typical bass lines. No tenor clef.",
+      "minutes": 12
+    },
+    {
+      "Gerard": 163,
+      "level": 3,
+      "comments": "Virtuosic passages in alto and soprano clef. Some high melodic lines in the Adagio.",
+      "minutes": 14
+    },
+    {
+      "Gerard": 164,
+      "level": 1,
+      "comments": "Some tenor clef throughout. Some melodic lines in all three movements.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 165,
+      "level": 1,
+      "comments": "Mostly typical bass lines throughout. Some tenor clef during short melodic gestures.",
+      "minutes": 16
+    },
+    {
+      "Gerard": 166,
+      "level": 1,
+      "comments": "Some brief tenor clef in the first two movements. Otherwise, mostly typical bass lines throughout.",
+      "minutes": 17
+    },
+    {
+      "Gerard": 167,
+      "level": 1,
+      "comments": "All bass clef. No virtuosic passages.",
+      "minutes": 15
+    },
+    {
+      "Gerard": 168,
+      "level": 3,
+      "comments": "Grave contains high melodic lines in tenor and soprano clef. Some tenor clef throughout the last movement.",
+      "minutes": 14
+    },
+    {
+      "Gerard": 169,
+      "level": 1,
+      "comments": "Some use of tenor clef. Mostly typical bass lines throughout.",
+      "minutes": 14
+    },
+    {
+      "Gerard": 170,
+      "level": 2,
+      "comments": "Some virtuosity in the last movement. Tenor clef used in some places.",
+      "minutes": 16
+    },
+    {
+      "Gerard": 171,
+      "level": 1,
+      "comments": "Tenor clef used is throughout. Nothing virtuosic.",
+      "minutes": 18
+    },
+    {
+      "Gerard": 172,
+      "level": 1,
+      "comments": "Some tenor clef is used. Otherwise, mostly typical bass lines throughout.",
+      "minutes": 14
+    },
+    {
+      "Gerard": 173,
+      "level": 1,
+      "comments": "Mostly contains bass lines in bass clef. No melodic content.",
+      "minutes": 16
+    },
+    {
+      "Gerard": 174,
+      "level": 1,
+      "comments": "All bass lines. No tenor clef.",
+      "minutes": 12
+    },
+    {
+      "Gerard": 175,
+      "level": 1,
+      "comments": "Some nice melodic lines in tenor clef in the Allegro assai. Otherwise, mostly typical bass lines throughout.",
+      "minutes": 16
+    },
+    {
+      "Gerard": 176,
+      "level": 1,
+      "comments": "Light use of tenor clef. Nothing virtuosic.",
+      "minutes": 12
+    },
+    {
+      "Gerard": 177,
+      "level": 1,
+      "comments": "Some gnarly accidentals in the Presto. Tenor clef is used for melodic passages.",
+      "minutes": 7
+    },
+    {
+      "Gerard": 178,
+      "level": 1,
+      "comments": "Nice and simple bass lines. All in bass clef.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 179,
+      "level": 1,
+      "comments": "Mostly typical bass lines throughout. A fun Prestissimo!",
+      "minutes": 9
+    },
+    {
+      "Gerard": 180,
+      "level": 1,
+      "comments": "All in bass clef. Easily readable and fun.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 181,
+      "level": 1,
+      "comments": "REQUIRES MUTE! One very brief and simple passage in tenor clef. Sweet and simple bass lines.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 182,
+      "level": 1,
+      "comments": "All in bass clef. Mostly typical bass lines throughout.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 183,
+      "level": 1,
+      "comments": "Mostly in bass clef. One short passage in alto clef.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 184,
+      "level": 1,
+      "comments": "Some very brief moments in tenor clef. Otherwise, mostly typical bass lines throughout.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 185,
+      "level": 3,
+      "comments": "Quite virtuosic, esp. in the Rondo. Note: Assuming you are using the original part, m. 117 should be soprano clef, not tenor. Therefore, it should start on Bb4 (middle line of treble staff).",
+      "minutes": 12
+    },
+    {
+      "Gerard": 186,
+      "level": 1,
+      "comments": "Some tenor clef is used. Fairly readable.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 187,
+      "level": 1,
+      "comments": "All in bass clef. Mostly typical bass lines throughout.",
+      "minutes": 12
+    },
+    {
+      "Gerard": 188,
+      "level": 1,
+      "comments": "Mostly typical bass lines. A very fun Non troppo Presto!",
+      "minutes": 9
+    },
+    {
+      "Gerard": 189,
+      "level": 2,
+      "comments": "Lots of melodic moments in tenor clef with tricky rhythms and ornaments. Very fun and beautiful!",
+      "minutes": 18
+    },
+    {
+      "Gerard": 190,
+      "level": 1,
+      "comments": "Some minor use of tenor clef. Mostly typical bass lines throughout.",
+      "minutes": 16
+    },
+    {
+      "Gerard": 191,
+      "level": 1,
+      "comments": "Some melodic moments in tenor clef. Nothing virtuosic.",
+      "minutes": 17
+    },
+    {
+      "Gerard": 192,
+      "level": 3,
+      "comments": "Very virtuosic in a couple of passages. Contains a very fun \"bagpipe\" passage towards the end of the Moderato. A fun challenge!",
+      "minutes": 15
+    },
+    {
+      "Gerard": 193,
+      "level": 3,
+      "comments": "Feels like a cello concerto. A lot of tricky thumb position. Goes off the fingerboard! Beautiful second movement!",
+      "minutes": 16
+    },
+    {
+      "Gerard": 194,
+      "level": 1,
+      "comments": "Some easy tenor clef passages. Otherwise, very typical bass lines throughout.",
+      "minutes": 15
+    },
+    {
+      "Gerard": 195,
+      "level": 1,
+      "comments": "Very few and brief moments in tenor clef. All is mostly in bass clef.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 196,
+      "level": 1,
+      "comments": "All in bass clef. Typical bass lines throughout.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 197,
+      "level": 1,
+      "comments": "Some tenor clef is used. Fairly readable.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 198,
+      "level": 1,
+      "comments": "Mostly in bass clef. Some very brief use of tenor clef.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 199,
+      "level": 1,
+      "comments": "All in bass clef. Typical bass lines throughout.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 200,
+      "level": 1,
+      "comments": "Mostly in bass clef. Some very brief use of tenor.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 201,
+      "level": 1,
+      "comments": "Some brief scales in tenor clef. Otherwise, mostly typical bass lines throughout.",
+      "minutes": 14
+    },
+    {
+      "Gerard": 202,
+      "level": 2,
+      "comments": "Some tricky passages in the Rondo. Charming Minuetto and Larghetto pairing.",
+      "minutes": 18
+    },
+    {
+      "Gerard": 203,
+      "level": 3,
+      "comments": "Some challenging melodic moments in the Allegro vivo (1st movement). The rest of it is fairly readable.",
+      "minutes": 14
+    },
+    {
+      "Gerard": 204,
+      "level": 3,
+      "comments": "Another one that goes off the fingerboard (see G193)! Has some very virtuosic moments throughout.",
+      "minutes": 17
+    },
+    {
+      "Gerard": 205,
+      "level": 1,
+      "comments": "Mostly in bass clef. Has a very dark and intense minuet in C Minor!",
+      "minutes": 16
+    },
+    {
+      "Gerard": 206,
+      "level": 1,
+      "comments": "Mostly typical bass lines throughout. Very fun and exhilarating Prestissimo assai.",
+      "minutes": 15
+    },
+    {
+      "Gerard": 207,
+      "level": 1,
+      "comments": "Very brief use of tenor clef. Mostly in bass clef.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 208,
+      "level": 1,
+      "comments": "Interesting minuet with two trios. Mostly typical bass lines throughout.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 209,
+      "level": 1,
+      "comments": "All very readable. Measure 9 has an error: beat 2 should be an F# instead of an E.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 210,
+      "level": 2,
+      "comments": "Opens with a nice melody. Some slightly tricky arpeggios and a \"bagpipe\" section towards the beginning. Otherwise, pretty readable.",
+      "minutes": 12
+    },
+    {
+      "Gerard": 211,
+      "level": 2,
+      "comments": "Some tenor clef is used. Slightly awkward arpeggiando passage in 1st movement.",
+      "minutes": 7
+    },
+    {
+      "Gerard": 212,
+      "level": 1,
+      "comments": "Sweet and simple. Nothing virtuosic.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 213,
+      "level": 2,
+      "comments": "Some brief virtuosity here and there. Tenor clef is used on occasion.",
+      "minutes": 20
+    },
+    {
+      "Gerard": 214,
+      "level": 3,
+      "comments": "Lots of melodic moments in thumb position in the first and last movements. Very fun to play!",
+      "minutes": 18
+    },
+    {
+      "Gerard": 215,
+      "level": 3,
+      "comments": "First and last movements offer some fun virtuosity. These 2 quartets work well as a pair (C Minor vs C Major)",
+      "minutes": 22
+    },
+    {
+      "Gerard": 216,
+      "level": 1,
+      "comments": "Very pleasant and elegant first movement followed by an equally beautiful minuet. Mostly typical bass lines throughout.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 217,
+      "level": 1,
+      "comments": "Nothing challenging about this one either. Mostly in bass clef. Nice and readable.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 218,
+      "level": 1,
+      "comments": "Another graceful opening movement paired with a minuet. Nothing virtuosic.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 219,
+      "level": 2,
+      "comments": "One solo passage in the first movement. Otherwise, very readable.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 220,
+      "level": 1,
+      "comments": "Mostly in bass clef. Typical bass lines throughout.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 221,
+      "level": 1,
+      "comments": "Some brief tenor clef here and there. Very readable.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 222,
+      "level": 1,
+      "comments": "Fun writing in the minuet and trio! Mostly typical bass lines with some brief melodic moments",
+      "minutes": 10
+    },
+    {
+      "Gerard": 223,
+      "level": 1,
+      "comments": "Mostly in bass clef. Some sequential tenor clef passages.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 224,
+      "level": 2,
+      "comments": "Very fun and somewhat virtuosic passages in the Allegro non tanto. Definitely a step up from the rest of the set.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 225,
+      "level": 1,
+      "comments": "Similar to the rest of the set (except #5), the writing is very conventional.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 226,
+      "level": 1,
+      "comments": "Some fun scales and double stops in the first movement. The minuet is very nice!",
+      "minutes": 9
+    },
+    {
+      "Gerard": 227,
+      "level": 2,
+      "comments": "First movement is very strange. It's like a quasi-rondo that repeats itself. It also contains a high melodic moment that might be challenging.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 228,
+      "level": 1,
+      "comments": "It is likely that the passages in treble clef should be played an octave lower than written. Playing as written here is not idiomatic. This French copyist likely replaced the C-clefs Boccherini originally used. There is a fun arpeggio passage in the first movement. The minuet and trio is very cool. A dark and stormy B Minor contrasted by a graceful and elegant B Major.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 229,
+      "level": 1,
+      "comments": "Fun sequential passage in the first movement in tenor clef. Otherwise, it's very readable.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 230,
+      "level": 1,
+      "comments": "Unclear if treble-clef passage should be played as written or not. The rest of the quartet is very standard.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 231,
+      "level": 1,
+      "comments": "Fun and lively first movement! Some tenor clef is used. Mostly very readable.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 232,
+      "level": 2,
+      "comments": "Has more involved bass lines with many melodic moments. Some brief yet beautiful virtuosity in the Trio.",
+      "minutes": 20
+    },
+    {
+      "Gerard": 233,
+      "level": 2,
+      "comments": "Somewhat challenging melodic moments throughout. Includes quick runs, high writing, and some double stops near the end. Very fun yet not too hard!",
+      "minutes": 19
+    },
+    {
+      "Gerard": 234,
+      "level": 2,
+      "comments": "This quartet is pure elegance and charm: so lovely and mostly very readable. The only exceptions are some brief passages in soprano clef, which may be challenging for some players to read.",
+      "minutes": 20
+    },
+    {
+      "Gerard": 235,
+      "level": 2,
+      "comments": "Very intense and uncharacteristic of Boccherini. Not too challenging. Some high and melodic, yet slow passages in the Adagio non tanto.",
+      "minutes": 18
+    },
+    {
+      "Gerard": 236,
+      "level": 1,
+      "comments": "Mostly very readable though there is some tenor clef throughout. One passage in particular can be tricky in the Allegro.",
+      "minutes": 10
+    },
+    {
+      "Gerard": 237,
+      "level": 1,
+      "comments": "Beautiful first movement followed by a charming minuet. Very readable and lovely.",
+      "minutes": 12
+    },
+    {
+      "Gerard": 238,
+      "level": 1,
+      "comments": "Fun and lively first movement! Some easy tenor clef throughout.",
+      "minutes": 9
+    },
+    {
+      "Gerard": 239,
+      "level": 1,
+      "comments": "Another lively first movement with somewhat tricky arpeggiation. Very jumpy! Otherwise, it's very readable.",
+      "minutes": 12
+    },
+    {
+      "Gerard": 240,
+      "level": 1,
+      "comments": "Very simple throughout. Nothing virtuosic.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 241,
+      "level": 1,
+      "comments": "Another very simple one. Some very brief tenor clef is used in the minuet.",
+      "minutes": 8
+    },
+    {
+      "Gerard": 242,
+      "level": 1,
+      "comments": "Largely written with typical bass lines. Some minor use of tenor clef throughout.",
+      "minutes": 17
+    },
+    {
+      "Gerard": 243,
+      "level": 3,
+      "comments": "Tricky passages in the first movement. Soprano, alto, and tenor clefs are used!",
+      "minutes": 21
+    },
+    {
+      "Gerard": 244,
+      "level": 2,
+      "comments": "Mostly very readable. There is one somewhat virtuosic passage in the last movement. Some tenor clef is used throughout.",
+      "minutes": 20
+    },
+    {
+      "Gerard": 245,
+      "level": 2,
+      "comments": "Just due to the Rondo. There is a passage towards the end in soprano clef.",
+      "minutes": 17
+    },
+    {
+      "Gerard": 246,
+      "level": 2,
+      "comments": "Due to the \"bagpipe\" passage in the Presto. Otherwise, very readable.",
+      "minutes": 15
+    },
+    {
+      "Gerard": 247,
+      "level": 2,
+      "comments": "Nothing crazy, but there are a lot of scalar passages that could pose a challenge.",
+      "minutes": 20
+    },
+    {
+      "Gerard": 248,
+      "level": 1,
+      "comments": "Some brief tenor clef is used, but it is mostly in bass clef and easily readable.",
+      "minutes": 18
+    },
+    {
+      "Gerard": 249,
+      "level": 1,
+      "comments": "Dubbing this the \"Imperial March\". Not virtuosic. Very fun and lively!",
+      "minutes": 6
+    }
+  ]
+}

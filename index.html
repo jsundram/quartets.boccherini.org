@@ -158,6 +158,18 @@
             --bg-links-no-music: #bbdefb;      /* Light blue - music only missing */
             --bg-links-no-data: #90a4ae;       /* Blue-gray - both missing */
             --bg-links-peters: #A0DFD0;        /* Minty green - Peters edition available */
+
+            /* Cello difficulty clefs: champagne → amber → orange (count says it too).
+               Evenly stepped in lightness: darker = harder on a light card,
+               brighter = harder on a dark one, so the levels stay apart for
+               colorblind readers too. */
+            --clef-1: #98835C;                 /* Moderate */
+            --clef-2: #A66205;                 /* Challenging */
+            --clef-3: #A53600;                 /* Virtuosic */
+            /* The tooltip is inverted (dark on a light page), so it takes the other palette */
+            --clef-tooltip-1: #92846B;
+            --clef-tooltip-2: #CE9042;
+            --clef-tooltip-3: #FF973F;
         }
 
         /* === DARK MODE COLORS === */
@@ -224,6 +236,14 @@
                 --bg-links-no-music: #1565c0;      /* Darker blue - music only missing */
                 --bg-links-no-data: #1e3a5f;       /* Deep navy - both missing */
                 --bg-links-peters: #00796b;        /* Deep teal - Peters edition available */
+
+                /* Cello difficulty clefs */
+                --clef-1: #92846B;                 /* Moderate */
+                --clef-2: #CE9042;                 /* Challenging */
+                --clef-3: #FF973F;                 /* Virtuosic */
+                --clef-tooltip-1: #98835C;
+                --clef-tooltip-2: #A66205;
+                --clef-tooltip-3: #A53600;
             }
         }
 
@@ -290,6 +310,14 @@
             --bg-links-no-music: #1565c0;      /* Darker blue - music only missing */
             --bg-links-no-data: #1e3a5f;       /* Deep navy - both missing */
             --bg-links-peters: #00796b;        /* Deep teal - Peters edition available */
+
+            /* Cello difficulty clefs */
+            --clef-1: #92846B;                 /* Moderate */
+            --clef-2: #CE9042;                 /* Challenging */
+            --clef-3: #FF973F;                 /* Virtuosic */
+            --clef-tooltip-1: #98835C;
+            --clef-tooltip-2: #A66205;
+            --clef-tooltip-3: #A53600;
         }
 
         /* Debug bounding boxes - controlled by --debug-mode */
@@ -657,6 +685,51 @@
             display: block;
         }
 
+        /* Cello difficulty - bass clefs on the right, mirroring the key
+           signature on the left. Stacked bottom-up from just above the links
+           strip, so across a row they read as little bar charts. The count is
+           the level (1-3); the color repeats it. See CELLO in the script.
+           .card-foot wraps the links strip and the clefs, so the clefs can sit
+           on the strip's top edge without living inside it. */
+        .card-foot {
+            position: relative;
+        }
+
+        .cello-clefs {
+            --clef-size: calc(var(--middle-section-height) * 0.18);
+            position: absolute;
+            /* 2px of padding gives the guide's highlights room around the
+               glyphs; the offsets subtract it, so the clefs sit 3px from the
+               card edge and 2px above the links strip */
+            padding: 2px;
+            right: 1px;
+            bottom: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: calc(var(--clef-size) * 0.1);
+            color: var(--clef-color);
+            line-height: 0;
+            text-decoration: none;
+        }
+
+        .cello-clefs svg {
+            display: block;
+            height: var(--clef-size);
+            width: calc(var(--clef-size) * 0.768);  /* the glyph's own aspect */
+            fill: currentColor;
+        }
+
+        .cello-clefs.level-1 { --clef-color: var(--clef-1); }
+        .cello-clefs.level-2 { --clef-color: var(--clef-2); }
+        .cello-clefs.level-3 { --clef-color: var(--clef-3); }
+
+        a.cello-clefs:focus-visible {
+            outline: 2px solid var(--text-link);
+            outline-offset: 1px;
+            border-radius: 2px;
+        }
+
         .category-badge.grande {
             background-color: var(--badge-grande-bg);
             color: var(--badge-grande-text);
@@ -843,6 +916,39 @@
             text-decoration: underline;
         }
 
+        /* Cello difficulty section of the tooltip */
+        .tooltip .tt-cello {
+            margin-top: 8px;
+        }
+
+        .tooltip .tt-cello-head {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .tooltip .cello-clefs {
+            position: static;
+            padding: 0;
+            flex-direction: row;
+            align-items: flex-end;
+            --clef-size: 1.25em;
+        }
+
+        .tooltip .cello-clefs.level-1 { --clef-color: var(--clef-tooltip-1); }
+        .tooltip .cello-clefs.level-2 { --clef-color: var(--clef-tooltip-2); }
+        .tooltip .cello-clefs.level-3 { --clef-color: var(--clef-tooltip-3); }
+
+        .tooltip .tt-source {
+            margin-top: 4px;
+            font-size: 0.85em;
+            opacity: 0.75;
+        }
+
+        .tooltip .tt-source a {
+            color: inherit;
+        }
+
         .dedication {
             font-size: 0.7em;
             color: var(--text-muted);
@@ -857,7 +963,7 @@
            classes, so the legend can't drift from the real colors. */
         :root {
             --guide-dim: rgba(0, 0, 0, 0.62);
-            --guide-ring: #FF9800;   /* amber: a hue the cards never use */
+            --guide-ring: #FFEB3B;   /* yellow: a hue the cards never use (the clefs took amber) */
             --guide-line: var(--text-lighter);
         }
 
@@ -911,6 +1017,7 @@
             fill: none;
             stroke: var(--guide-ring);
             stroke-width: 2;
+            filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.75));  /* yellow alone vanishes on white */
             transition: opacity 0.15s;
         }
 
@@ -963,6 +1070,32 @@
 
         .guide p {
             margin: 0 0 8px;
+        }
+
+        .guide-html {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .guide-html a {
+            color: var(--text-link);
+        }
+
+        .guide-quote {
+            margin: 0 0 8px;
+            padding-left: 10px;
+            border-left: 2px solid var(--border-card);
+            font-size: 13px;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .guide-quote span {
+            display: block;
+            margin-top: 2px;
+            font-size: 11.5px;
+            font-style: normal;
+            color: var(--text-lighter);
         }
 
         .guide-close {
@@ -1051,6 +1184,21 @@
             pointer-events: none;
             transform: none;
             overflow: hidden;
+        }
+
+        /* Legend swatch holding real clefs, in a row (no box): wide
+           enough for three, left-aligned so the counts read at a glance */
+        .guide .guide-swatch.clef-swatch {
+            width: 3.2em;
+            border: none;
+            justify-content: flex-start;
+        }
+
+        .guide-swatch .cello-clefs {
+            position: static;
+            padding: 0;
+            flex-direction: row;
+            --clef-size: 14px;
         }
 
         .guide-nav {
@@ -1418,6 +1566,14 @@
     </style>
 </head>
 <body>
+    <!-- Bass clef for the cello-difficulty stacks: the F clef (U+E062) from the
+         Bravura font by Steinberg, SIL Open Font License 1.1. An SVG rather than
+         the 𝄢 character so it looks the same in every browser and in print. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="f-clef" viewBox="-5 -262 689 897">
+            <path transform="scale(1,-1)" d="M252 262c173 0 279 -116 279 -290c0 -304 -260 -482 -506 -602c-6 -3 -12 -5 -17 -5c-9 0 -13 6 -13 12c0 8 6 13 15 18c233 133 371 289 371 568c0 157 -46 261 -152 261c-102 0 -162 -73 -162 -113c0 -10 3 -18 16 -18s23 7 50 7c49 0 96 -40 96 -104 c0 -62 -43 -106 -106 -106c-81 0 -123 69 -123 149c0 96 78 223 252 223zM629 180c31 0 55 -24 55 -55s-24 -55 -55 -55s-55 24 -55 55s24 55 55 55zM630 -71c31 0 54 -23 54 -54s-23 -54 -54 -54s-54 23 -54 54s23 54 54 54z"/>
+        </symbol>
+    </svg>
     <div class="container">
         <div class="header-group">
             <h1>Luigi Boccherini (1743–1805) – 91<sup class="footnote-mark">*</sup> String Quartets</h1>
@@ -1435,7 +1591,7 @@
         function createGuide(steps, quartets) {
             const SVG_NS = 'http://www.w3.org/2000/svg';
             const SCOPES = { row: '.opus-row', label: '.opus-label', card: '.quartet-card' };
-            const resolve = v => typeof v === 'function' ? v(quartets) : v;
+            const resolve = (v, d) => typeof v === 'function' ? v(quartets, d) : v;
             const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1475,7 +1631,7 @@
 
             const partHTML = p => `<b>${esc(p.label)}</b>${p.text ? ` — ${esc(p.text)}` : ''}`;
             const legendHTML = lg => `<div class="guide-legend"><h3>${esc(lg.title)}</h3><ul>${lg.items.map(it =>
-                `<li><span class="guide-swatch ${it.cls}">${it.text != null ? esc(it.text) : ''}</span>${esc(it.label)}</li>`
+                `<li><span class="guide-swatch ${it.cls}">${it.html != null ? it.html : it.text != null ? esc(it.text) : ''}</span>${esc(it.label)}</li>`
             ).join('')}</ul></div>`;
             const rectSVG = (r, pad, attrs) =>
                 `<rect x="${r.left - pad}" y="${r.top - pad}" width="${r.width + 2 * pad}" height="${r.height + 2 * pad}" rx="5" ${attrs}/>`;
@@ -1562,7 +1718,8 @@
                 };
                 hot = -1;
 
-                const text = resolve(step.text);
+                const text = resolve(step.text, el.__data__);
+                const html = resolve(step.html, el.__data__);
                 const legend = resolve(step.legend);
                 const last = index === steps.length - 1;
                 pop.innerHTML = `
@@ -1573,6 +1730,7 @@
                     ${current.parts.length ? `<ul class="guide-parts">${current.parts.map((p, i) =>
                         `<li data-i="${i}">${partHTML(p)}</li>`).join('')}</ul>` : ''}
                     ${legend ? legendHTML(legend) : ''}
+                    ${html ? `<div class="guide-html">${html}</div>` : ''}
                     <div class="guide-nav">
                         <button type="button" class="nav" data-go="${index - 1}" ${index === 0 ? 'disabled' : ''}>Back</button>
                         <span class="spacer"></span>
@@ -1882,6 +2040,16 @@
         ];
         const stripState = quartet => STRIP_STATES.find(s => s.test(quartet));
 
+        // Cello difficulty, from difficulty.json (built from the evaluator's
+        // sheet by tools/difficulty-from-sheet.py, joined on Gérard number).
+        // A quartet shows `level` bass clefs, colored by .cello-clefs.level-N.
+        // Filled in once the data loads; read by the cards, tooltip and guide.
+        const CELLO = { scale: [], source: {}, note: '' };
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        const celloLevel = level => CELLO.scale.find(s => s.level === level);
+        const clefStackHTML = level =>
+            '<svg aria-hidden="true"><use href="#f-clef"/></svg>'.repeat(level);  // the symbol's viewBox fills it
+
         // === GUIDE CONTENT ===
         // The tour shows one step at a time on a real card; the closing summary
         // shows every step's parts at once on a copy of the most complete card,
@@ -1889,11 +2057,15 @@
         //   scope:  which element the step is about ('row', 'label' or 'card')
         //   focus:  region of that element to ring (default: the whole element)
         //   prefer: predicate on the element's data, to pick a good example
+        //   text:   string, or (quartets, example data) => string
+        //   html:   like text, but markup we build ourselves (never raw data);
+        //           shown after the legend
         //   all:    selector lit up across the whole table, to show the pattern
         //   parts:  [{sel, label, text}] — sel is relative to the scope element;
         //           a part the example doesn't have is simply left out
-        //   legend: {title, items: [{cls, text?, label}]}, or (quartets) => that;
-        //           cls is the real class list a swatch is drawn with
+        //   legend: {title, items: [{cls, text?, html?, label}]}, or (quartets) => that;
+        //           cls is the real class list a swatch is drawn with; html is
+        //           markup we build ourselves (never data), drawn inside it
         const GUIDE_STEPS = [
             {
                 title: 'The table',
@@ -1901,7 +2073,7 @@
                 text: quartets => `Every square is one of Boccherini’s ${quartets.length} string quartets, ` +
                     `and every row is an opus, in order of composition (${d3.min(quartets, q => q.year)}–` +
                     `${d3.max(quartets, q => q.year)}). Short opuses share a row. ` +
-                    `Hover over a quartet (or tap it) to see its full title and movements.`,
+                    `Hover over a quartet (or tap it) to see its full title, movements and cello notes.`,
             },
             {
                 title: 'Each opus',
@@ -1948,6 +2120,34 @@
                     { sel: '.key-section', label: 'Key', text: 'tonic and mode' },
                     { sel: '.key-accidentals', label: 'Key signature', text: 'its sharps or flats' },
                 ],
+            },
+            {
+                title: 'Cello difficulty',
+                scope: 'card',
+                focus: '.cello-clefs',
+                prefer: ({ quartet }) => quartet.cello && quartet.cello.level === CELLO.scale.length,
+                all: '.cello-clefs',
+                // What the clefs mean, the scale, then one real example and the credit
+                html: (quartets, d) => {
+                    const c = d && d.quartet.cello, ev = CELLO.source.evaluator;
+                    const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+                    return (c ? `<blockquote class="guide-quote">“${esc(c.comments)}”` +
+                            `<span>G.${d.quartet.gerard}, ${esc(c.label.toLowerCase())}</span></blockquote>` : '') +
+                        `<p>Rated by ${ev ? link(ev.url, ev.name) : 'a cellist'}, who has played every one of these ` +
+                        `quartets with me. Hover over any quartet (or tap it) for its notes. ` +
+                        `${link(CELLO.source.url, 'Full evaluation')}</p>`;
+                },
+                parts: [
+                    { sel: '.cello-clefs', label: 'Bass clefs', text: 'how hard the cello part is: the more clefs, the harder' },
+                ],
+                legend: quartets => ({
+                    title: 'Cello difficulty',
+                    items: CELLO.scale.map(s => ({
+                        cls: 'clef-swatch',
+                        html: `<span class="cello-clefs level-${s.level}">${clefStackHTML(s.level)}</span>`,
+                        label: `${s.label} (${quartets.filter(q => q.cello && q.cello.level === s.level).length})`,
+                    })),
+                }),
             },
             {
                 title: 'Peters edition',
@@ -2024,12 +2224,13 @@
             },
         ];
 
-        // Load all JSON files: peters.json, parts.json, then opera.json
+        // Load all JSON files: peters.json, parts.json, difficulty.json, then opera.json
         Promise.all([
             d3.json('peters.json'),
             d3.json('parts.json'),
+            d3.json('difficulty.json'),
             d3.json('opera.json')
-        ]).then(([petersData, partsData, operaData]) => {
+        ]).then(([petersData, partsData, difficultyData, operaData]) => {
             // Counter in Javascript
             let count = l => l.reduce((d, k) => {d[k] = (d[k] || 0) + 1; return d;}, {})
             // hand-coded from https://en.wikipedia.org/wiki/Circle_of_fifths#/media/File:Circle_of_fifths_deluxe_4.svg
@@ -2081,6 +2282,8 @@
             // A quartet owned in several editions: Peters wins (it drives LINK_STATES), whatever the file order
             const partsMap = new Map();
             partsData.forEach(p => { if (partsMap.get(p.Gerard) !== 'Peters') partsMap.set(p.Gerard, p.edition); });
+            Object.assign(CELLO, { scale: difficultyData.scale, source: difficultyData.source, note: difficultyData.note });
+            const celloMap = new Map(difficultyData.quartets.map(d => [d.Gerard, d]));
 
             // Enrich opera data with peters nicknames and parts editions
             let quartets = [];
@@ -2101,6 +2304,11 @@
                     // Add edition info from parts.json for styling
                     if (partsMap.has(quartet.gerard)) {
                         quartet.edition = partsMap.get(quartet.gerard);
+                    }
+                    // Cello difficulty, joined on Gérard number
+                    const cello = celloMap.get(quartet.gerard);
+                    if (cello && celloLevel(cello.level)) {
+                        quartet.cello = { ...cello, label: celloLevel(cello.level).label };
                     }
                     // Add key signature info from circle of fifths
                     let keyName = quartet.key + " " + (quartet.major ? "major" : "minor");
@@ -2290,17 +2498,46 @@
                     }
                     tooltipText += `${quartet.category}<br><br>`;
                     tooltipText += `<strong>Movements:</strong><br>${movements}`;
+                    if (quartet.cello) {
+                        const c = quartet.cello;
+                        // Only touch tooltips take taps; on desktop the clefs
+                        // themselves are the link, so the source is plain text.
+                        const ev = CELLO.source.evaluator;
+                        const source = isTouchDevice
+                            ? `<a href="${esc(ev.url)}"${linkAttrs}>${esc(ev.name)}</a> · <a href="${esc(CELLO.source.url)}"${linkAttrs}>full evaluation</a>`
+                            : esc(ev.name);
+                        tooltipText += `<div class="tt-cello">
+                            <div class="tt-cello-head"><span class="cello-clefs level-${c.level}">${clefStackHTML(c.level)}</span>
+                            <span><strong>Cello: ${esc(c.label)}</strong> · about ${c.minutes} min</span></div>
+                            ${esc(c.comments)}
+                            <div class="tt-source">Rated by ${source}</div></div>`;
+                    }
 
-                    const x = event.pageX || (event.touches && event.touches[0].pageX) || 0;
-                    const y = event.pageY || (event.touches && event.touches[0].pageY) || 0;
+                    // Keyboard focus has no pointer: anchor beside the card instead.
+                    let x = event.pageX || (event.touches && event.touches[0].pageX) || 0;
+                    let y = event.pageY || (event.touches && event.touches[0].pageY) || 0;
+                    if (!x && !y) {
+                        const r = this.getBoundingClientRect();
+                        x = r.right + window.scrollX;
+                        y = r.top + window.scrollY;
+                    }
 
                     // The tooltip is a child of <body>, OUTSIDE the scaled
                     // .container (see the mobile @media rule), so page
                     // coordinates apply directly — and the tooltip renders
                     // full-size (readable) on phones instead of at 0.35 scale.
-                    tooltip.html(tooltipText)
-                        .style('left', (x + 10) + 'px')
-                        .style('top', (y - 10) + 'px')
+                    // Keep it on screen: flip left of the pointer near the right
+                    // edge, and lift it near the bottom.
+                    tooltip.html(tooltipText);
+                    const node = tooltip.node();
+                    const w = node.offsetWidth, h = node.offsetHeight;
+                    const right = window.scrollX + document.documentElement.clientWidth;
+                    const bottom = window.scrollY + window.innerHeight;
+                    let left = x + 10, top = y - 10;
+                    if (left + w > right - 8) left = Math.max(window.scrollX + 8, x - 10 - w);
+                    if (top + h > bottom - 8) top = Math.max(window.scrollY + 8, bottom - 8 - h);
+                    tooltip.style('left', left + 'px')
+                        .style('top', top + 'px')
                         .style('opacity', 1);
                 };
 
@@ -2385,8 +2622,13 @@
                 // Links container (IMSLP, QR, and Recording) - appended to card, positioned above movement bar
                 const imslpLink = imslpOf(quartet, opus);
 
+                // The strip and the cello clefs share a plain wrapper (.card-foot)
+                // that the clefs are positioned from; the strip itself is unchanged.
+                const foot = card.append('div')
+                    .attr('class', 'card-foot');
+
                 // Background shows what's missing (or the Peters edition) — see LINK_STATES
-                const linksContainer = card.append('div')
+                const linksContainer = foot.append('div')
                     .attr('class', `card-links ${linkState(quartet, opus).cls}`.trim());
 
                 // IMSLP link (left-aligned in grid column 1)
@@ -2434,6 +2676,28 @@
                 } else {
                     // Empty span to maintain grid structure when no recording
                     linksContainer.append('span');
+                }
+
+                // Cello difficulty clefs, placed (by CSS) on top of the links strip.
+                // A link to the evaluation on desktop (and a keyboard stop that
+                // opens the tooltip); on touch a tap should open the tooltip,
+                // so there it's a plain span.
+                if (quartet.cello) {
+                    const c = quartet.cello;
+                    const clefs = foot.append(isTouchDevice ? 'span' : 'a')
+                        .attr('class', `cello-clefs level-${c.level}`)
+                        .attr('role', 'img')
+                        .attr('aria-label', `Cello difficulty: ${c.label}`)
+                        .html(clefStackHTML(c.level));
+                    if (!isTouchDevice) {
+                        clefs.attr('href', CELLO.source.url)
+                            .attr('target', '_blank')
+                            .attr('rel', 'noopener noreferrer')
+                            .attr('role', null)
+                            .on('click', event => event.stopPropagation())
+                            .on('focus', () => showTooltip.call(card.node(), {}))
+                            .on('blur', () => hideTooltip.call(card.node()));
+                    }
                 }
 
                 // Movement count (appended to card, not content, so it's at the bottom)
@@ -2617,7 +2881,7 @@
             d3.select('#visualization')
                 .append('p')
                 .style('color', 'red')
-                .text('Error loading data. Please ensure peters.json, parts.json, and opera.json are in the same directory as this HTML file.');
+                .text('Error loading data. Please ensure peters.json, parts.json, difficulty.json, and opera.json are in the same directory as this HTML file.');
         });
     </script>
     <!-- GoatCounter analytics (see pwa-starter CLAUDE.md §Analytics): free, cookieless,

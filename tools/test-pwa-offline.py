@@ -108,7 +108,7 @@ def main():
             "  const reqs = await c.keys();"
             "  return reqs.map(r => new URL(r.url).pathname); }"
         )
-        need = ["/index.html", "/opera.json", "/parts.json", "/peters.json",
+        need = ["/index.html", "/opera.json", "/parts.json", "/peters.json", "/difficulty.json",
                 "/d3.v7.min.js", "/app.js", "/manifest.json"]
         missing = [n for n in need if not any(pn.endswith(n) for pn in cached)]
         print(f"precache: {len(cached)} entries cached")

@@ -24,7 +24,7 @@
 //   images/SVG and everything else → cache-first for speed; a V bump is what refreshes them
 //   cross-origin (IMSLP, quartetroulette, Wikipedia links) → straight through, never cached here
 
-const V = "boccherini-v17";   // <-- BUMP ON EVERY SHELL CHANGE
+const V = "boccherini-v18";   // <-- BUMP ON EVERY SHELL CHANGE
 
 // "boccherini-v" — the stem shared by every generation. app.js's VER_PREFIX must match.
 const V_STEM = V.replace(/\d+$/, "");
@@ -38,7 +38,7 @@ function verNum(name) {
 
 const SHELL = [
   "./", "./index.html",
-  "./peters.json", "./parts.json", "./opera.json", "./d3.v7.min.js", "./app.js", "./manifest.json",
+  "./peters.json", "./parts.json", "./difficulty.json", "./opera.json", "./d3.v7.min.js", "./app.js", "./manifest.json",
   "./assets/icon.svg", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/icon-512-maskable.png", "./assets/icon-180.png",
 ];
@@ -374,7 +374,7 @@ self.addEventListener("fetch", e => {
   const live = e.request.mode === "navigate" || u.pathname.endsWith("/") || /\.(html|js)$/.test(u.pathname);
 
   // Same-origin JSON → serve the cached copy IMMEDIATELY instead of blocking first paint on a
-  // round trip. JSON here is DATA (peters.json, parts.json, opera.json — all committed, precached
+  // round trip. JSON here is DATA (peters.json, parts.json, difficulty.json, opera.json — all committed, precached
   // datasets), and network-first made every cold start wait on three round trips even with
   // perfectly good cached copies.
   //

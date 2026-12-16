@@ -42,6 +42,26 @@ The visualization is driven by `opera.json`, an array of opus groups:
 }
 ```
 
+## Cello difficulty (difficulty.json)
+
+Each card shows one to three bass clefs on its right edge: how hard the cello
+part is (Moderate, Challenging, Virtuosic — the sheet's own labels). The tooltip
+adds the evaluator's notes and the approximate duration. Ratings by cellist
+[Enrique Hernández de Tejada III](https://www.instagram.com/ehdt_iii/).
+
+The source is the
+[Boccherini Quartets – Cello Difficulty Evaluation](https://docs.google.com/spreadsheets/d/1QsMy2oQVhYf2KTSVJVKT4CxvkMuD9i87AHJLUqsRMUA/edit)
+sheet, where difficulty is a row color (green / yellow / red). `difficulty.json`
+is generated from it — don't edit it by hand:
+
+```bash
+uv run tools/difficulty-from-sheet.py   # downloads the sheet, writes difficulty.json
+```
+
+The script turns each color into a `level` (1–3), reads the labels from the
+sheet's legend, keeps the comments verbatim, joins rows on Gérard number, and checks every quartet
+in `opera.json` is present. Then bump `V` in `sw.js` and `APP_V` in `app.js`.
+
 ## Development
 
 See `CLAUDE.md` for development workflow, visual regression testing, and CSS architecture.
