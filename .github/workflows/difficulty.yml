@@ -1,0 +1,67 @@
+name: Update cello difficulty
+
+# Weekly, pull Enrique's cello-difficulty sheet. If any rating, note or duration changed,
+# open (or refresh) one pull request with the new difficulty.json, the bumped service-worker
+# version and a regenerated print.pdf. Nothing reaches the live site until it's merged.
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays, 09:17 UTC
+  workflow_dispatch:       # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: cello-difficulty
+
+jobs:
+  update:
+    # macOS, not Linux: the PDF is set in Helvetica Neue, which Linux runners don't have.
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Pull the sheet
+        id: sheet
+        run: |
+          uv run tools/difficulty-from-sheet.py --summary "$RUNNER_TEMP/changes.md"
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            cat "$RUNNER_TEMP/changes.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Install PDF tools
+        if: steps.sheet.outputs.changed == 'true'
+        run: |
+          brew install qpdf
+          uvx playwright install chromium
+
+      - name: Regenerate print.pdf
+        if: steps.sheet.outputs.changed == 'true'
+        run: |
+          python3 -m http.server 8000 &
+          until curl -sf http://localhost:8000/index.html > /dev/null; do sleep 0.2; done
+          uv run tools/generate-pdf.py
+
+      - name: Open pull request
+        if: steps.sheet.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/cello-difficulty
+          delete-branch: true
+          add-paths: |
+            difficulty.json
+            sw.js
+            app.js
+            print.pdf
+          commit-message: "Cello difficulty: update from Enrique's sheet"
+          title: "Cello difficulty: update from Enrique's sheet"
+          body-path: ${{ runner.temp }}/changes.md

@@ -18,12 +18,16 @@ and the result is checked against opera.json: every quartet must appear exactly 
 and the sheet's key must agree with ours.
 
 Usage:
-    uv run tools/difficulty-from-sheet.py              # download the sheet, write difficulty.json
+    uv run tools/difficulty-from-sheet.py              # download the sheet, update difficulty.json
     uv run tools/difficulty-from-sheet.py sheet.xlsx   # use a local export instead
+    ... --summary changes.md                           # also write the changes as Markdown (for a PR body)
 
-After regenerating: bump V in sw.js and APP_V in app.js (difficulty.json is precached).
+Only when the ratings actually changed does it rewrite difficulty.json and bump V in sw.js and
+APP_V in app.js (difficulty.json is precached, so returning visitors need the new version).
+.github/workflows/difficulty.yml runs this weekly and opens a pull request when anything changed.
 """
 
+import argparse
 import json
 import re
 import sys
@@ -53,9 +57,52 @@ def minutes(s):
     return int(m.group(1))
 
 
+def changes(old, new):
+    """Human-readable differences between two difficulty.json documents."""
+    if old is None:
+        return ["First import of the sheet."]
+    label = lambda doc, level: next((s["label"] for s in doc["scale"] if s["level"] == level), level)
+    out = []
+    if old["scale"] != new["scale"]:
+        out.append("Legend: " + ", ".join(s["label"] for s in old["scale"]) + " → " + ", ".join(s["label"] for s in new["scale"]))
+    if old["note"] != new["note"]:
+        out.append(f"General note: “{new['note']}”")
+    if old["source"] != new["source"]:
+        out.append("Source or evaluator details changed.")
+    before = {q["Gerard"]: q for q in old["quartets"]}
+    for q in new["quartets"]:
+        g, was = q["Gerard"], before.get(q["Gerard"])
+        if was is None:
+            out.append(f"G.{g}: new, {label(new, q['level'])}")
+            continue
+        if was["level"] != q["level"]:
+            out.append(f"G.{g}: {label(old, was['level'])} → {label(new, q['level'])}")
+        if was["minutes"] != q["minutes"]:
+            out.append(f"G.{g}: about {was['minutes']} → {q['minutes']} min")
+        if was["comments"] != q["comments"]:
+            out.append(f"G.{g} notes: “{q['comments']}” (was “{was['comments']}”)")
+    return out
+
+
+def bump_versions():
+    """Bump the service-worker cache version (sw.js V and app.js APP_V move together)."""
+    files = {ROOT / "sw.js": r'(const V = "boccherini-v)(\d+)(")', ROOT / "app.js": r'(const APP_V = "boccherini-v)(\d+)(")'}
+    found = {f: re.search(rx, f.read_text()) for f, rx in files.items()}
+    if not all(found.values()) or len({m.group(2) for m in found.values()}) != 1:
+        sys.exit("Couldn't bump versions: V in sw.js and APP_V in app.js are missing or don't match")
+    n = int(next(iter(found.values())).group(2)) + 1
+    for f, rx in files.items():
+        f.write_text(re.sub(rx, rf"\g<1>{n}\g<3>", f.read_text(), count=1))
+    return f"boccherini-v{n}"
+
+
 def main():
-    if len(sys.argv) > 1:
-        path = Path(sys.argv[1])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("xlsx", nargs="?", help="local export of the sheet (default: download it)")
+    ap.add_argument("--summary", type=Path, help="write the changes here as Markdown")
+    args = ap.parse_args()
+    if args.xlsx:
+        path = Path(args.xlsx)
     else:
         path = Path(tempfile.mkdtemp()) / "sheet.xlsx"
         print(f"Downloading {EXPORT_URL}")
@@ -114,7 +161,7 @@ def main():
         q = ours[g]
         want = f"{q['key'].replace('-flat', 'b').replace('-sharp', '#')} {'major' if q['major'] else 'minor'}"
         if r.pop("_key").lower() != want.lower():
-            print(f"note: G{g} key differs from opera.json ({want}); the table uses opera.json")
+            print(f"note: G{g} key differs from opera.json ({want}); the table uses opera.json", file=sys.stderr)
 
     out = {
         "source": {"title": TITLE, "url": SHEET_URL, "evaluator": EVALUATOR},
@@ -123,9 +170,24 @@ def main():
         "quartets": [rows[g] for g in sorted(rows)],
     }
     dest = ROOT / "difficulty.json"
-    dest.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+    old = json.loads(dest.read_text()) if dest.exists() else None
+    if old == out:
+        print(f"{dest.name} is up to date; nothing to do.")
+        return
+    diff = changes(old, out)
+    dest.write_text(text)
+    version = bump_versions()
     counts = {s["label"]: sum(r["level"] == s["level"] for r in rows.values()) for s in out["scale"]}
-    print(f"Wrote {dest.name}: {len(rows)} quartets {counts}")
+    print(f"Wrote {dest.name}: {len(rows)} quartets {counts}; bumped sw.js and app.js to {version}")
+    for line in diff:
+        print(f"  {line}")
+    if args.summary:
+        args.summary.write_text(
+            f"Changes in [{TITLE}]({SHEET_URL}) since the last import:\n\n"
+            + "".join(f"- {line}\n" for line in diff)
+            + f"\nAlso bumps the service-worker version to `{version}` and regenerates `print.pdf`.\n"
+        )
 
 
 if __name__ == "__main__":

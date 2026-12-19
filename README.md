@@ -52,15 +52,24 @@ adds the evaluator's notes and the approximate duration. Ratings by cellist
 The source is the
 [Boccherini Quartets – Cello Difficulty Evaluation](https://docs.google.com/spreadsheets/d/1QsMy2oQVhYf2KTSVJVKT4CxvkMuD9i87AHJLUqsRMUA/edit)
 sheet, where difficulty is a row color (green / yellow / red). `difficulty.json`
-is generated from it — don't edit it by hand:
+is generated from it — don't edit it by hand.
+
+**Updates are automatic, but reviewed.** Every Monday the "Update cello difficulty"
+GitHub Action (`.github/workflows/difficulty.yml`) pulls the sheet. If anything
+changed, it opens a pull request listing each change (e.g. "G.163: Challenging →
+Virtuosic"), with the service-worker version bumped and `print.pdf` regenerated.
+Merging it publishes the update. To check right away, use "Run workflow" on the
+Actions tab, or run it locally:
 
 ```bash
-uv run tools/difficulty-from-sheet.py   # downloads the sheet, writes difficulty.json
+uv run tools/difficulty-from-sheet.py   # downloads the sheet; updates difficulty.json only if it changed
 ```
 
 The script turns each color into a `level` (1–3), reads the labels from the
 sheet's legend, keeps the comments verbatim, joins rows on Gérard number, and checks every quartet
-in `opera.json` is present. Then bump `V` in `sw.js` and `APP_V` in `app.js`.
+in `opera.json` is present. When the ratings changed, it also bumps `V` in `sw.js` and
+`APP_V` in `app.js`. If the sheet can't be read (a new color, a missing quartet), it stops
+and the Action fails, which GitHub reports by email.
 
 ## Development
 
